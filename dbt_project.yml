@@ -1,0 +1,12 @@
+name: 'retail_kimball'
+version: '1.0.0'
+profile: 'retail_kimball'
+
+model-paths: ["models"]
+
+models:
+  retail_kimball:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_productos
+    description: "Catálogo único de productos normalizado."
+    columns:
+      - name: stock_code
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_clientes
+    description: "Dimensión única de clientes identificados y anónimos."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_ventas
+    description: "Tabla de hechos transaccionales de ventas."
+    columns:
+      - name: invoice_no
+        tests:
+          - not_null
+      - name: stock_code
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_productos')
+                field: stock_code
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_clientes')
+                field: customer_id
+      - name: total_amount
+        tests:
+          - not_null
